@@ -311,6 +311,31 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   transition: color 0.25s ease;
 }
 
+/* 展开 / 收起其他档案 */
+.archive-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(36px, 5vw, 64px);
+}
+.expand-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 15px 26px;
+  background: rgba(226, 232, 240, 0.04);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--silver);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+.expand-btn:hover, .expand-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255, 107, 61, 0.06);
+  outline: none;
+}
+
 /* ---------- 关于 ---------- */
 .about-inner {
   display: grid;
@@ -344,6 +369,44 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
 }
 .spec-list span:first-child { font-family: var(--font-pixel); font-size: 8px; color: var(--silver-dim); letter-spacing: 0.08em; }
 .spec-list span:last-child { color: var(--silver-mid); text-align: right; }
+
+/* 小红书账号与二维码 */
+.social-block {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.social-info { flex: 1; min-width: 0; }
+.social-info .kicker { margin-bottom: 12px; color: var(--accent); }
+.social-label {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--silver-dim);
+  margin-bottom: 8px;
+}
+.social-handle {
+  display: block;
+  font-size: clamp(17px, 2.4vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--silver);
+  overflow-wrap: anywhere;
+}
+.social-hint { margin: 10px 0 0; font-size: 12px; color: var(--silver-dim); }
+.social-qr {
+  width: 150px;
+  height: 150px;
+  flex: 0 0 150px;
+  padding: 8px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
 
 /* ---------- 页脚 ---------- */
 .site-footer {
@@ -499,6 +562,9 @@ main, .site-header, .site-footer { position: relative; z-index: 1; }
   .modal-panel { max-height: 94vh; }
   .modal-close { top: 10px; right: 10px; width: 34px; height: 34px; }
   .meta-list div { grid-template-columns: 78px 1fr; }
+  .social-block { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .social-qr { flex: 0 0 auto; width: 170px; height: 170px; }
+  .expand-btn { width: 100%; font-size: 12px; }
   .site-footer { flex-direction: column; align-items: flex-start; }
 }
 

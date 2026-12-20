@@ -1,6 +1,6 @@
 /* =========================================================
    Stitch Canton — 页面行为（一般不需要修改这个文件）
-   负责：语言切换 → 读取 content.js → 生成画廊 → 控制档案弹窗
+   负责：语言切换 → 读取 content.js → 生成画廊 → 档案弹窗
    ========================================================= */
 
 (function () {
@@ -10,11 +10,22 @@
   var LANGS = ["en", "zh", "ja"];
   var HTML_LANG = { en: "en", zh: "zh-CN", ja: "ja" };
   var STORAGE_KEY = "stitchcanton-lang";
+
+  // ⭐ 首页默认展示的档案编号（其余档案点按钮后展开）
+  var FEATURED_IDS = [
+    "01", "02", "03", "08", "09", "12", "13", "14", "18", "21",
+    "22", "23", "26", "27", "29", "30", "33", "34", "36", "37",
+    "38", "39", "41", "46", "47", "52", "55", "59", "65", "66",
+    "70", "74", "76", "83"
+  ];
+
   var currentLang = "en";
-  var currentIndex = 0;
+  var currentIndex = 0;      // 当前弹窗在「可见列表」中的位置
+  var expanded = false;      // 是否已展开其他档案
 
   var gallery = document.getElementById("gallery");
   var modal = document.getElementById("modal");
+  var expandBtn = document.getElementById("expand-btn");
 
   function $(id) { return document.getElementById(id); }
 
@@ -23,7 +34,6 @@
     return dict[key] != null ? dict[key] : key;
   }
 
-  // 防止内容里的特殊符号破坏页面
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -42,37 +52,46 @@
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
   }
 
+  // 当前显示的档案列表
+  function visibleWorks() {
+    if (expanded) return WORKS;
+    return WORKS.filter(function (w) { return FEATURED_IDS.indexOf(w.id) !== -1; });
+  }
+
   function applyStaticText() {
     document.documentElement.lang = HTML_LANG[currentLang] || "en";
     document.title = t("docTitle");
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", t("docDesc"));
 
-    // 带 data-i18n 的普通文字
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
     });
-    // 需要翻译的无障碍标签
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
     });
-    // 图片替代文字
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       el.setAttribute("alt", t(el.getAttribute("data-i18n-alt")));
     });
 
-    // 语言按钮高亮
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-lang") === currentLang);
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === currentLang ? "true" : "false");
     });
 
-    // 文件中较长的段落
     $("hero-intro").textContent = t("heroIntro");
     $("about-text").textContent = t("aboutText");
     $("footer-note").textContent = t("footerNote");
     $("author").textContent = SITE.author || "Leah / 棱长总和";
     $("year").textContent = new Date().getFullYear();
+
+    updateExpandBtn();
+  }
+
+  function updateExpandBtn() {
+    if (!expandBtn) return;
+    expandBtn.textContent = t(expanded ? "collapseArchives" : "expandArchives");
+    expandBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
   }
 
   function workText(work) {
@@ -82,13 +101,14 @@
   function buildGallery() {
     if (!gallery) return;
     gallery.innerHTML = "";
+    var list = visibleWorks();
 
-    if (!WORKS.length) {
+    if (!list.length) {
       gallery.innerHTML = '<p class="muted">' + esc(t("emptyGallery")) + "</p>";
       return;
     }
 
-    WORKS.forEach(function (work, index) {
+    list.forEach(function (work, index) {
       var text = workText(work);
       var card = document.createElement("button");
       card.type = "button";
@@ -96,7 +116,6 @@
       card.setAttribute("aria-label", t("viewAria") + " " + (work.id || index + 1) + "：" + (text.title || ""));
 
       var ratioClass = work.ratio === "4:3" ? "ratio-4-3" : "ratio-3-4";
-      var tags = Array.isArray(text.tags) ? text.tags.join(" / ") : (text.tags || "—");
 
       card.innerHTML =
         '<div class="thumb ' + ratioClass + '">' +
@@ -108,7 +127,6 @@
           '<span class="card-date">' + esc(work.date) + '</span></div>' +
           '<h3 class="card-title">' + esc(text.title) + '</h3>' +
           '<p class="card-location">' + esc(text.location) + '</p>' +
-          '<p class="card-excerpt">' + esc(text.excerpt) + '</p>' +
           '<span class="card-cta">' + esc(t("viewDossier")) + ' ↗</span>' +
         '</div>';
 
@@ -124,17 +142,15 @@
     $("modal-index").textContent = t("archiveLabel") + " " + (work.id || "000");
     $("modal-title").textContent = text.title || "";
     $("modal-date").textContent = work.date || "—";
+    $("modal-time").textContent = work.time || "—";
     $("modal-location").textContent = text.location || "—";
-    $("modal-ratio").textContent = work.ratio || "3:4";
-    $("modal-ratio-text").textContent = work.ratio || "—";
-    $("modal-tags").textContent = Array.isArray(text.tags) ? text.tags.join(" / ") : (text.tags || "—");
-    $("modal-thought").textContent = text.thought || "";
   }
 
   function openModal(index) {
-    if (!WORKS.length) return;
-    currentIndex = (index + WORKS.length) % WORKS.length;
-    fillModal(WORKS[currentIndex]);
+    var list = visibleWorks();
+    if (!list.length) return;
+    currentIndex = (index + list.length) % list.length;
+    fillModal(list[currentIndex]);
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -157,8 +173,9 @@
     saveLang(lang);
     applyStaticText();
     buildGallery();
-    if (modal.classList.contains("is-open") && WORKS[currentIndex]) {
-      fillModal(WORKS[currentIndex]);
+    var list = visibleWorks();
+    if (modal.classList.contains("is-open") && list[currentIndex]) {
+      fillModal(list[currentIndex]);
     }
   }
 
@@ -168,6 +185,16 @@
       setLanguage(btn.getAttribute("data-lang"));
     });
   });
+
+  // 展开 / 收起其他档案
+  if (expandBtn) {
+    expandBtn.addEventListener("click", function () {
+      expanded = !expanded;
+      if (modal.classList.contains("is-open")) closeModal();
+      updateExpandBtn();
+      buildGallery();
+    });
+  }
 
   // 关闭弹窗：关闭按钮 / 点背景 / Esc；左右方向键切换
   modal.addEventListener("click", function (event) {

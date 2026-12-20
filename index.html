@@ -49,6 +49,9 @@
         <p class="section-desc" data-i18n="archiveDesc">Each photograph is a field observation. Click a thumbnail to open the full dossier.</p>
       </div>
       <div class="gallery" id="gallery"></div>
+      <div class="archive-actions">
+        <button type="button" class="expand-btn" id="expand-btn" data-i18n="expandArchives" aria-expanded="false">探索观察中所得的其他档案</button>
+      </div>
     </section>
 
     <section class="about" id="about">
@@ -62,13 +65,20 @@
           <div class="about-sign">
             <span class="pixel muted" data-i18n="fieldAuthor">FIELD AUTHOR</span>
             <strong id="author"></strong>
-            <span class="muted" data-i18n="designStudy">DESIGN INTRODUCTION · FIELD STUDY</span>
           </div>
           <ul class="spec-list">
             <li><span data-i18n="specLocationLabel">LOCATION</span><span data-i18n="specLocationValue">Guangzhou, China</span></li>
-            <li><span data-i18n="specMethodLabel">METHOD</span><span data-i18n="specMethodValue">An alien's gaze / field observation</span></li>
             <li><span data-i18n="specArchiveLabel">ARCHIVE</span><span data-i18n="specArchiveValue">Urban cracks &amp; patches</span></li>
           </ul>
+          <div class="social-block">
+            <div class="social-info">
+              <p class="kicker" data-i18n="socialKicker">FOLLOW THE FIELD NOTES</p>
+              <span class="social-label" data-i18n="socialLabel">XIAOHONGSHU / RED</span>
+              <strong class="social-handle">APPinG2026_0889</strong>
+              <p class="social-hint" data-i18n="socialHint">Scan the QR code to find me on Xiaohongshu</p>
+            </div>
+            <img class="social-qr" src="assets/xiaohongshu-qr.png" alt="Xiaohongshu QR code" data-i18n-alt="qrAlt">
+          </div>
         </div>
       </div>
     </section>
@@ -92,15 +102,10 @@
         <p class="kicker" id="modal-index">ARCHIVE 000</p>
         <h3 id="modal-title"></h3>
         <dl class="meta-list">
-          <div><dt data-i18n="modalDate">Date taken</dt><dd id="modal-date">—</dd></div>
+          <div><dt data-i18n="modalDate">Date</dt><dd id="modal-date">—</dd></div>
+          <div><dt data-i18n="modalTime">Time</dt><dd id="modal-time">—</dd></div>
           <div><dt data-i18n="modalLocation">Location</dt><dd id="modal-location">—</dd></div>
-          <div><dt data-i18n="modalRatio">Ratio</dt><dd id="modal-ratio-text">—</dd></div>
-          <div><dt data-i18n="modalTags">Keywords</dt><dd id="modal-tags">—</dd></div>
         </dl>
-        <div class="thought">
-          <p class="thought-label" data-i18n="fieldNote">FIELD NOTE / MY THOUGHTS</p>
-          <p class="modal-thought" id="modal-thought"></p>
-        </div>
         <div class="modal-nav">
           <button type="button" id="prev-btn" data-i18n="prev">← PREV</button>
           <button type="button" id="next-btn" data-i18n="next">NEXT →</button>
