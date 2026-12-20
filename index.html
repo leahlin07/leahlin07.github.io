@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stitch Canton — Urban Cracks & Patches</title>
+  <meta name="description" content="An alien's gaze on the overlooked corners of Guangzhou: urban cracks and patches.">
+  <link rel="canonical" href="https://stitchcanton.com/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Press+Start+2P&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="Back to top">
+      <img src="assets/mark.svg" alt="" class="brand-mark">
+      <span class="brand-text">STITCH<span>CANTON</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation" data-i18n-aria="navAria">
+      <a href="#top" data-i18n="navHome">Home</a>
+      <a href="#archive" data-i18n="navArchive">Archive</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
+      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <p class="kicker" data-i18n="heroKicker">FIELD ARCHIVE  /  001—∞</p>
+      <h1 class="hero-title"><span>STITCH</span><span>CANTON</span></h1>
+      <p class="hero-sub" data-i18n="heroSub">URBAN CRACKS &amp; PATCHES · AN ALIEN'S GAZE</p>
+      <p class="hero-intro" id="hero-intro"></p>
+      <img class="hero-mark" src="assets/mark.svg" alt="" data-i18n-alt="markAlt">
+      <a class="scroll-cue" href="#archive"><span data-i18n="scrollCue">EXPLORE ARCHIVE</span> <span>↓</span></a>
+    </section>
+
+    <section class="archive" id="archive">
+      <div class="section-head">
+        <p class="kicker" data-i18n="archiveKicker">02 / ARCHIVE</p>
+        <h2 data-i18n="archiveTitle">Research Archive</h2>
+        <p class="section-desc" data-i18n="archiveDesc">Each photograph is a field observation. Click a thumbnail to open the full dossier.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="about-label">
+          <p class="kicker" data-i18n="aboutKicker">03 / ABOUT</p>
+          <h2 data-i18n="aboutTitle">About the Project</h2>
+        </div>
+        <div class="about-text">
+          <p id="about-text"></p>
+          <div class="about-sign">
+            <span class="pixel muted" data-i18n="fieldAuthor">FIELD AUTHOR</span>
+            <strong id="author"></strong>
+            <span class="muted" data-i18n="designStudy">DESIGN INTRODUCTION · FIELD STUDY</span>
+          </div>
+          <ul class="spec-list">
+            <li><span data-i18n="specLocationLabel">LOCATION</span><span data-i18n="specLocationValue">Guangzhou, China</span></li>
+            <li><span data-i18n="specMethodLabel">METHOD</span><span data-i18n="specMethodValue">An alien's gaze / field observation</span></li>
+            <li><span data-i18n="specArchiveLabel">ARCHIVE</span><span data-i18n="specArchiveValue">Urban cracks &amp; patches</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">© <span id="year">2026</span> STITCH CANTON</span>
+    <p class="footer-note" id="footer-note"></p>
+    <a href="#top" class="footer-top" data-i18n="backToTop">BACK TO TOP ↑</a>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" data-close data-i18n-aria="modalClose" aria-label="Close dialog">×</button>
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="">
+        <span class="media-tag pixel" id="modal-ratio">3:4</span>
+      </div>
+      <div class="modal-info">
+        <p class="kicker" id="modal-index">ARCHIVE 000</p>
+        <h3 id="modal-title"></h3>
+        <dl class="meta-list">
+          <div><dt data-i18n="modalDate">Date taken</dt><dd id="modal-date">—</dd></div>
+          <div><dt data-i18n="modalLocation">Location</dt><dd id="modal-location">—</dd></div>
+          <div><dt data-i18n="modalRatio">Ratio</dt><dd id="modal-ratio-text">—</dd></div>
+          <div><dt data-i18n="modalTags">Keywords</dt><dd id="modal-tags">—</dd></div>
+        </dl>
+        <div class="thought">
+          <p class="thought-label" data-i18n="fieldNote">FIELD NOTE / MY THOUGHTS</p>
+          <p class="modal-thought" id="modal-thought"></p>
+        </div>
+        <div class="modal-nav">
+          <button type="button" id="prev-btn" data-i18n="prev">← PREV</button>
+          <button type="button" id="next-btn" data-i18n="next">NEXT →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
