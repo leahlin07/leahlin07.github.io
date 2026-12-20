@@ -196,19 +196,19 @@ window.WORKS = [
     image: "assets/works/02.jpg",
     ratio: "4:3",
     date: "2026/12/17",
-    time: "10:31",
+    time: "10:26",
     i18n: {
       en: {
-        title: "New life in broken bricks",
-        location: "SCUT dormitory area"
+        title: "A worn slop",
+        location: "SCUT teaching area"
       },
       zh: {
-        title: "断裂砖块中的新生命",
-        location: "华南理工大学宿舍区"
+        title: "被磨损的斜坡",
+        location: "华南理工大学教学区"
       },
       ja: {
-        title: "破れたレンガの中の新しい命",
-        location: "華南理工大学寄宿舎エリア"
+        title: "摩耗されたスロープ",
+        location: "華南理工大学教育エリア"
       }
     }
   },
@@ -238,19 +238,19 @@ window.WORKS = [
     image: "assets/works/04.jpg",
     ratio: "3:4",
     date: "2026/12/17",
-    time: "10:26",
+    time: "10:31",
     i18n: {
       en: {
-        title: "A worn slop",
-        location: "SCUT teaching area"
+        title: "New life in broken bricks",
+        location: "SCUT dormitory area"
       },
       zh: {
-        title: "被磨损的斜坡",
-        location: "华南理工大学教学区"
+        title: "断裂砖块中的新生命",
+        location: "华南理工大学宿舍区"
       },
       ja: {
-        title: "摩耗されたスロープ",
-        location: "華南理工大学教育エリア"
+        title: "破れたレンガの中の新しい命",
+        location: "華南理工大学寄宿舎エリア"
       }
     }
   },
@@ -448,27 +448,6 @@ window.WORKS = [
     image: "assets/works/14.jpg",
     ratio: "4:3",
     date: "2026/12/17",
-    time: "16:13",
-    i18n: {
-      en: {
-        title: "Broken bricks",
-        location: "M·LIVE Shopping Center"
-      },
-      zh: {
-        title: "破损的砖块",
-        location: "M·LIVE 购物中心"
-      },
-      ja: {
-        title: "壊れたレンガ",
-        location: "M·LIVE ショッピングセンター"
-      }
-    }
-  },
-  {
-    id: "15",
-    image: "assets/works/15.jpg",
-    ratio: "3:4",
-    date: "2026/12/17",
     time: "16:10",
     i18n: {
       en: {
@@ -481,6 +460,27 @@ window.WORKS = [
       },
       ja: {
         title: "テープで補強された警告看板",
+        location: "M·LIVE ショッピングセンター"
+      }
+    }
+  },
+  {
+    id: "15",
+    image: "assets/works/15.jpg",
+    ratio: "3:4",
+    date: "2026/12/17",
+    time: "16:13",
+    i18n: {
+      en: {
+        title: "Broken bricks",
+        location: "M·LIVE Shopping Center"
+      },
+      zh: {
+        title: "破损的砖块",
+        location: "M·LIVE 购物中心"
+      },
+      ja: {
+        title: "壊れたレンガ",
         location: "M·LIVE ショッピングセンター"
       }
     }
